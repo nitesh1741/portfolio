@@ -1,26 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Semantic palette (Material-style) */
+  --color-surface-tint: #69daff;
+  --color-inverse-on-surface: #565555;
+  --color-on-primary-container: #004050;
+  --color-surface-container-lowest: #000000;
+  --color-inverse-primary: #006880;
+  --color-primary-container: #00cffc;
+  --color-on-tertiary-fixed-variant: #00318e;
+  --color-tertiary: #89a5ff;
+  --color-on-tertiary-container: #001851;
+  --color-surface-dim: #0e0e0e;
+  --color-on-tertiary: #00236d;
+  --color-on-background: #ffffff;
+  --color-on-surface: #ffffff;
+  --color-tertiary-dim: #7999ff;
+  --color-surface-container-high: #201f1f;
+  --color-on-primary-fixed-variant: #004a5c;
+  --color-on-surface-variant: #adaaaa;
+  --color-surface-container-highest: #262626;
+  --color-primary-fixed-dim: #00c0ea;
+  --color-on-secondary: #00374c;
+  --color-surface-variant: #262626;
+  --color-secondary-dim: #00b2ec;
+  --color-on-primary: #004a5d;
+  --color-error: #ff716c;
+  --color-tertiary-fixed: #95adff;
+  --color-primary-fixed: #00cffc;
+  --color-error-container: #9f0519;
+  --color-tertiary-container: #7696fd;
+  --color-secondary-fixed-dim: #6ecfff;
+  --color-on-error-container: #ffa8a3;
+  --color-surface-container: #1a1919;
+  --color-error-dim: #d7383b;
+  --color-surface-container-low: #131313;
+  --color-secondary: #17c0fd;
+  --color-on-tertiary-fixed: #001345;
+  --color-outline-variant: #484847;
+  --color-on-secondary-fixed: #00394e;
+  --color-primary: #69daff;
+  --color-secondary-fixed: #98daff;
+  --color-on-primary-fixed: #002a35;
+  --color-primary-dim: #00c0ea;
+  --color-tertiary-fixed-dim: #819fff;
+  --color-on-secondary-container: #f1f9ff;
+  --color-inverse-surface: #fcf9f8;
+  --color-outline: #767575;
+  --color-on-error: #490006;
+  --color-surface-bright: #2c2c2c;
+  --color-surface: #0e0e0e;
+  --color-on-secondary-fixed-variant: #005775;
+  --color-background: #0e0e0e;
+  --color-secondary-container: #006688;
+
+  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  color-scheme: dark;
+}
+
+/* Scrollbar — Firefox */
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline-variant) var(--color-background);
+}
+
+/* Scrollbar — Chromium, Safari, Edge */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 9999px;
+  border: 2px solid var(--color-background);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-primary) 45%, var(--color-outline-variant));
+}
+
+html::-webkit-scrollbar-corner {
+  background: var(--color-background);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+}
+
+.text-glow:hover {
+  text-shadow: 0 0 8px rgba(105, 218, 255, 0.6);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+.glass-nav {
+  background: rgba(14, 14, 14, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+.label-md {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
